@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <div class="app-shell">
+      <header class="top-bar glass">
+        <h1>📚 Study Clock</h1>
+        <button id="themeToggle" class="button ghost" aria-label="Toggle light and dark theme">
+          🌙 Dark
+        </button>
+      </header>
+
+      <main>
+        <section class="tabs glass">
+          <button class="tab active" data-view="home">Home</button>
+          <button class="tab" data-view="focus">Focus Mode</button>
+        </section>
+
+        <section id="homeView" class="view active glass panel">
+          <h2>Today</h2>
+          <p class="date" id="currentDate"></p>
+          <p class="time" id="currentTime"></p>
+          <p class="hint">Take a breath, plan your session, and start when ready.</p>
+        </section>
+
+        <section id="focusView" class="view glass panel">
+          <h2>Focus Countdown</h2>
+          <p id="countdownDisplay" class="countdown">25:00</p>
+
+          <div class="controls-grid">
+            <label>
+              Minutes
+              <input id="minutesInput" type="number" min="1" max="180" value="25" />
+            </label>
+            <label>
+              Background Mood
+              <select id="backgroundSelect">
+                <option value="forest">Forest Calm</option>
+                <option value="mountain">Mountain Mist</option>
+                <option value="ocean">Ocean Breeze</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="startBtn" class="button primary">Start</button>
+            <button id="pauseBtn" class="button secondary">Pause</button>
+            <button id="resetBtn" class="button ghost">Reset</button>
+          </div>
+
+          <p id="statusText" class="status">Set your minutes and press Start.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
